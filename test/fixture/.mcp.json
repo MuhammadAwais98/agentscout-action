@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "playwright": { "command": "npx", "args": ["-y", "@playwright/mcp@latest"] },
+    "fetch": { "command": "uvx", "args": ["mcp-server-fetch"] },
+    "github": { "command": "docker", "args": ["run", "-i", "--rm", "-e", "GITHUB_PERSONAL_ACCESS_TOKEN", "ghcr.io/github/github-mcp-server"] },
+    "local": { "command": "node", "args": ["./server.js"] },
+    "docs": { "type": "http", "url": "https://mcp.example.com/mcp?key=secret" }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  // VS Code allows comments
+  "servers": {
+    "lookalike": { "command": "npx", "args": ["lookalike-mcp"], }, // and trailing commas
+  },
+}

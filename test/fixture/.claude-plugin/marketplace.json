@@ -1,0 +1,1 @@
+{ "name": "m", "plugins": [ { "name": "superpowers", "source": { "source": "github", "repo": "obra/superpowers" } }, { "name": "here", "source": "./plugins/here" } ] }

@@ -1,0 +1,37 @@
+name: AgentScout MCP check
+description: Check the MCP servers and Claude Code plugins a repo uses against AgentScout (code check, fake look-alike repos, known vulnerabilities).
+author: SolutionWing
+branding:
+  icon: shield
+  color: blue
+inputs:
+  path:
+    description: Folder to look in, relative to the repo root.
+    required: false
+    default: "."
+  fail-on:
+    description: "Fail the job when a server's repo is: fake (a likely fake look-alike, the default), attention (also Needs attention), review (also Review suggested), or never."
+    required: false
+    default: fake
+  comment:
+    description: "true: write the report as one pull request comment, updated on every run (the job needs pull-requests: write)."
+    required: false
+    default: "false"
+  github-token:
+    description: Token for the pull request comment.
+    required: false
+    default: ${{ github.token }}
+  agentscout-url:
+    description: AgentScout's MCP endpoint.
+    required: false
+    default: https://scout.solutionwing.pk/mcp
+outputs:
+  found:
+    description: How many MCP servers and plugins were found.
+  flagged:
+    description: How many come from a repo that is a likely fake, needs attention or has a review suggested.
+  report:
+    description: The report, as Markdown.
+runs:
+  using: node24
+  main: index.js

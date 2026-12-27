@@ -1,0 +1,10 @@
+{
+  "name": "agentscout-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action: check the MCP servers and Claude Code plugins a repo uses against AgentScout.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}
